@@ -1,0 +1,18 @@
+name = "beam-tunnel-edge"
+main = "src/index.ts"
+compatibility_date = "2025-11-25"
+workers_dev = true
+
+[observability]
+enabled = true
+
+[observability.traces]
+enabled = true
+
+[[durable_objects.bindings]]
+name = "TUNNEL"
+class_name = "TunnelDO"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["TunnelDO"]

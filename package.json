@@ -1,0 +1,19 @@
+{
+  "name": "beam-monorepo",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": ["packages/*"],
+  "scripts": {
+    "build": "bun run --filter @devii-cz/beam-worker build && bun run --filter beam-cf build",
+    "build:worker": "bun run --filter @devii-cz/beam-worker build",
+    "build:cli": "bun run --filter beam-cf build",
+    "dev:cli": "bun run --filter beam-cf start",
+    "typecheck": "bun run --filter '*' typecheck",
+    "compile": "bun run --filter beam-cf compile",
+    "test": "bun test packages/protocol/src packages/cli/src packages/worker/src"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  }
+}

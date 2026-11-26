@@ -1,0 +1,59 @@
+{
+  "name": "beam-cf",
+  "version": "0.1.0",
+  "description": "BYOC localhost tunnel powered by your own Cloudflare Worker",
+  "type": "module",
+  "license": "MIT",
+  "author": {
+    "name": "Daniel Biško (devii-cz)",
+    "url": "https://danielbisko.cz/en"
+  },
+  "bin": {
+    "beam": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "assets",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "bun build ./src/index.ts --outdir ./dist --target node --format esm --minify --external qrcode-terminal --external ink --external react --external react/jsx-runtime && bun run ./scripts/postbuild.ts",
+    "start": "bun ./src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "compile": "bun -e \"await import('node:fs/promises').then(fs=>fs.mkdir('../../binaries',{recursive:true}))\" && bun build ./src/index.ts --compile --outfile ../../binaries/beam",
+    "prepublishOnly": "bun run --cwd ../.. build"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "ink": "^8.0.0",
+    "qrcode-terminal": "^0.12.0",
+    "react": "^19.3.1"
+  },
+  "devDependencies": {
+    "@devii-cz/beam-protocol": "workspace:*",
+    "@types/node": "^22.19.1",
+    "@types/qrcode-terminal": "^0.12.2",
+    "@types/react": "^19.3.2",
+    "react-devtools-core": "^8.0.0",
+    "typescript": "^5.9.3"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/devii-cz/beam-cf.git"
+  },
+  "homepage": "https://github.com/devii-cz/beam-cf",
+  "bugs": {
+    "url": "https://github.com/devii-cz/beam-cf/issues"
+  },
+  "keywords": [
+    "tunnel",
+    "cloudflare",
+    "ngrok",
+    "localhost",
+    "byoc",
+    "websocket"
+  ]
+}

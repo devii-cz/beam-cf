@@ -1,0 +1,19 @@
+{
+  "name": "@devii-cz/beam-worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bun build ./src/index.ts --outdir ./dist --target browser --format esm --external cloudflare:workers && bun run ./scripts/postbuild.ts",
+    "typecheck": "tsc --noEmit",
+    "dev": "wrangler dev"
+  },
+  "dependencies": {
+    "@devii-cz/beam-protocol": "workspace:*"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20251125.0",
+    "typescript": "^5.9.3",
+    "wrangler": "^4.50.0"
+  }
+}
